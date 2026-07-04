@@ -5,6 +5,14 @@ interface Props {
   variant?: 'home' | 'download';
 }
 const { variant = 'home' } = Astro.props;
+
+// Section links shared between the desktop bar and the mobile menu.
+const navLinks = [
+  { href: '#features', label: 'Features' },
+  { href: '#how', label: 'How it works' },
+  { href: '#opensource', label: 'Open source' },
+  { href: '#faq', label: 'FAQ' },
+];
 ---
 
 <nav
@@ -32,61 +40,70 @@ const { variant = 'home' } = Astro.props;
 
     {
       variant === 'home' ? (
-        <div style="display: flex; align-items: center; gap: 28px; font-size: 14px;">
-          <a
-            href="#features"
-            class="pn-hover-white"
-            style="color: #b7aecb; text-decoration: none;"
+        <>
+          <div
+            class="pn-nav-desktop"
+            style="display: flex; align-items: center; gap: 28px; font-size: 14px;"
           >
-            Features
-          </a>
-          <a
-            href="#how"
-            class="pn-hover-white"
-            style="color: #b7aecb; text-decoration: none;"
-          >
-            How it works
-          </a>
-          <a
-            href="#opensource"
-            class="pn-hover-white"
-            style="color: #b7aecb; text-decoration: none;"
-          >
-            Open source
-          </a>
-          <a
-            href="#faq"
-            class="pn-hover-white"
-            style="color: #b7aecb; text-decoration: none;"
-          >
-            FAQ
-          </a>
-          <a
-            href={site.repo}
-            target="_blank"
-            rel="noopener"
-            class="pn-hover-white"
-            style="color: #b7aecb; text-decoration: none; display: flex; align-items: center; gap: 6px;"
+            {navLinks.map((l) => (
+              <a
+                href={l.href}
+                class="pn-hover-white"
+                style="color: #b7aecb; text-decoration: none;"
+              >
+                {l.label}
+              </a>
+            ))}
+            <a
+              href={site.repo}
+              target="_blank"
+              rel="noopener"
+              class="pn-hover-white"
+              style="color: #b7aecb; text-decoration: none; display: flex; align-items: center; gap: 6px;"
+            >
+              <svg
+                width="16"
+                height="16"
+                viewBox="0 0 16 16"
+                fill="currentColor"
+                aria-hidden="true"
+              >
+                <path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z" />
+              </svg>
+              GitHub
+            </a>
+            <a
+              href="download"
+              class="pn-cta-nav"
+              style="font-family: Sora, sans-serif; font-weight: 600; font-size: 13.5px; color: #ffffff; text-decoration: none; padding: 9px 18px; border-radius: 999px; border: 1px solid transparent; background: linear-gradient(rgba(15,9,22,0.92), rgba(15,9,22,0.92)) padding-box, linear-gradient(100deg, rgba(244,95,168,0.85), rgba(160,107,255,0.85) 55%, rgba(110,139,255,0.85)) border-box; box-shadow: 0 0 16px rgba(160,107,255,0.28), inset 0 0 12px rgba(160,107,255,0.1);"
+            >
+              Download
+            </a>
+          </div>
+
+          <button
+            class="pn-nav-toggle"
+            type="button"
+            aria-label="Open menu"
+            aria-expanded="false"
+            aria-controls="pn-mobile-menu"
           >
             <svg
-              width="16"
-              height="16"
-              viewBox="0 0 16 16"
-              fill="currentColor"
+              width="24"
+              height="24"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
               aria-hidden="true"
             >
-              <path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z" />
+              <line x1="3" y1="6" x2="21" y2="6" />
+              <line x1="3" y1="12" x2="21" y2="12" />
+              <line x1="3" y1="18" x2="21" y2="18" />
             </svg>
-            GitHub
-          </a>
-          <a
-            href="download"
-            class="pn-cta-nav"
-            style="font-family: Sora, sans-serif; font-weight: 600; font-size: 13.5px; color: #ffffff; text-decoration: none; padding: 9px 18px; border-radius: 999px; border: 1px solid transparent; background: linear-gradient(rgba(15,9,22,0.92), rgba(15,9,22,0.92)) padding-box, linear-gradient(100deg, rgba(244,95,168,0.85), rgba(160,107,255,0.85) 55%, rgba(110,139,255,0.85)) border-box; box-shadow: 0 0 16px rgba(160,107,255,0.28), inset 0 0 12px rgba(160,107,255,0.1);"
-          >
-            Download
-          </a>
-        </div>
+          </button>
+        </>
       ) : (
         <div style="display: flex; align-items: center; gap: 28px; font-size: 14px;">
           <a
@@ -109,4 +126,103 @@ const { variant = 'home' } = Astro.props;
       )
     }
   </div>
+
+  {
+    variant === 'home' && (
+      <div class="pn-nav-mobile" id="pn-mobile-menu">
+        {navLinks.map((l) => (
+          <a
+            href={l.href}
+            class="pn-hover-white pn-nav-mobile-link"
+            style="color: #cfc6e4; text-decoration: none; font-family: Sora, sans-serif; font-size: 16px; padding: 12px 0;"
+          >
+            {l.label}
+          </a>
+        ))}
+        <a
+          href={site.repo}
+          target="_blank"
+          rel="noopener"
+          class="pn-hover-white pn-nav-mobile-link"
+          style="color: #cfc6e4; text-decoration: none; font-family: Sora, sans-serif; font-size: 16px; padding: 12px 0;"
+        >
+          GitHub
+        </a>
+        <a
+          href="download"
+          class="pn-cta-nav"
+          style="align-self: flex-start; margin-top: 10px; font-family: Sora, sans-serif; font-weight: 600; font-size: 15px; color: #ffffff; text-decoration: none; padding: 12px 22px; border-radius: 999px; border: 1px solid transparent; background: linear-gradient(rgba(15,9,22,0.92), rgba(15,9,22,0.92)) padding-box, linear-gradient(100deg, rgba(244,95,168,0.85), rgba(160,107,255,0.85) 55%, rgba(110,139,255,0.85)) border-box; box-shadow: 0 0 16px rgba(160,107,255,0.28), inset 0 0 12px rgba(160,107,255,0.1);"
+        >
+          Download
+        </a>
+      </div>
+    )
+  }
 </nav>
+
+<style>
+  /* Hamburger + mobile menu are hidden until the viewport gets tight. */
+  .pn-nav-toggle {
+    display: none;
+    background: none;
+    border: 0;
+    color: #f2eefb;
+    cursor: pointer;
+    padding: 8px;
+    margin: -8px -8px -8px 0;
+    line-height: 0;
+    transition: color 0.18s ease;
+  }
+  .pn-nav-toggle:hover {
+    color: #ffffff;
+  }
+  .pn-nav-mobile {
+    display: none;
+  }
+
+  /* Below this width the horizontal links no longer fit — collapse to a menu. */
+  @media (max-width: 860px) {
+    .pn-nav-desktop {
+      display: none !important;
+    }
+    .pn-nav-toggle {
+      display: inline-flex;
+      align-items: center;
+    }
+    .pn-nav-mobile.open {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      padding: 8px 32px 20px;
+      background: rgba(14, 9, 20, 0.97);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+      -webkit-backdrop-filter: blur(16px);
+      backdrop-filter: blur(16px);
+    }
+    .pn-nav-mobile-link {
+      border-top: 1px solid rgba(255, 255, 255, 0.05);
+    }
+    .pn-nav-mobile-link:first-child {
+      border-top: 0;
+    }
+  }
+</style>
+
+<script>
+  // Toggle the mobile menu. Guarded so it no-ops on the download page, which
+  // renders no hamburger.
+  const toggle = document.querySelector('.pn-nav-toggle');
+  const menu = document.getElementById('pn-mobile-menu');
+  if (toggle && menu) {
+    const close = () => {
+      menu.classList.remove('open');
+      toggle.setAttribute('aria-expanded', 'false');
+    };
+    toggle.addEventListener('click', () => {
+      const open = menu.classList.toggle('open');
+      toggle.setAttribute('aria-expanded', String(open));
+    });
+    // Close after picking a destination (anchor scroll or navigation).
+    menu.querySelectorAll('a').forEach((a) => a.addEventListener('click', close));
+  }
+</script>
