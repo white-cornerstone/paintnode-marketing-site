@@ -1,0 +1,94 @@
+---
+import Base from '../layouts/Base.astro';
+import Nav from '../components/Nav.astro';
+import Hero from '../components/Hero.astro';
+import Features from '../components/Features.astro';
+import HowItWorks from '../components/HowItWorks.astro';
+import Audiences from '../components/Audiences.astro';
+import OpenSource from '../components/OpenSource.astro';
+import DownloadCta from '../components/DownloadCta.astro';
+import Faq from '../components/Faq.tsx';
+import Footer from '../components/Footer.astro';
+import { site, faqs } from '../data/site';
+
+const title = 'PaintNode — Use AI CLIs inside a real image editor';
+const description =
+  'PaintNode is a free, open-source macOS image editor where your AI CLIs — Codex CLI and Antigravity — generate, retouch, and mask images directly into layered, portable .ora documents.';
+
+// Structured data helps search engines and rich results understand the app
+// and surface the FAQ. Content mirrors the visible page.
+const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'SoftwareApplication',
+    name: 'PaintNode',
+    applicationCategory: 'DesignApplication',
+    operatingSystem: 'macOS 10.15+',
+    description,
+    url: site.url,
+    downloadUrl: `${site.url}/download`,
+    softwareVersion: '0.1.1',
+    license: `${site.repo}/blob/main/LICENSE`,
+    offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
+    author: {
+      '@type': 'Organization',
+      name: site.company,
+      url: 'https://github.com/white-cornerstone',
+    },
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: faqs.map((f) => ({
+      '@type': 'Question',
+      name: f.q,
+      acceptedAnswer: { '@type': 'Answer', text: f.a },
+    })),
+  },
+];
+---
+
+<Base title={title} description={description} path="">
+  <Fragment slot="head">
+    <script
+      type="application/ld+json"
+      set:html={JSON.stringify(jsonLd)}
+    />
+  </Fragment>
+
+  <div
+    style="color: #b7aecb; font-size: 16px; line-height: 1.6; -webkit-font-smoothing: antialiased; overflow-x: hidden;"
+  >
+    <Nav variant="home" />
+    <Hero />
+    <Features />
+    <HowItWorks />
+    <Audiences />
+    <OpenSource />
+    <DownloadCta />
+
+    <section id="faq" style="padding: 150px 32px 0;">
+      <div style="max-width: 780px; margin: 0 auto;">
+        <div
+          data-reveal
+          style="display: flex; flex-direction: column; gap: 16px; margin-bottom: 48px; text-align: center; align-items: center;"
+        >
+          <span
+            style="font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 13px; color: #8ceedd; letter-spacing: 0.08em;"
+            >FAQ</span
+          >
+          <h2
+            style="margin: 0; font-family: Sora, sans-serif; font-weight: 600; font-size: clamp(30px, 3.6vw, 44px); line-height: 1.15; letter-spacing: -0.02em; color: #f5f1fc;"
+          >
+            Questions, answered
+          </h2>
+        </div>
+        <div data-reveal>
+          <Faq client:visible />
+        </div>
+      </div>
+    </section>
+
+    <Footer variant="home" />
+  </div>
+</Base>

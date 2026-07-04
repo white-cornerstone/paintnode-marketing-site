@@ -1,0 +1,60 @@
+---
+import { site } from '../data/site';
+---
+
+<section style="padding: 150px 32px 0;">
+  <div
+    data-reveal
+    style="position: relative; max-width: 1160px; margin: 0 auto; border-radius: 24px; overflow: hidden; border: 1px solid rgba(255,255,255,0.1); background: #191127; padding: clamp(48px, 7vw, 96px) 32px; text-align: center;"
+  >
+    <div
+      style="position: absolute; inset: 0; pointer-events: none; background: radial-gradient(600px 320px at 50% 115%, rgba(160,107,255,0.35), rgba(160,107,255,0) 70%), radial-gradient(420px 260px at 18% -10%, rgba(244,95,168,0.16), rgba(244,95,168,0) 70%);"
+    >
+    </div>
+    <div
+      style="position: relative; display: flex; flex-direction: column; align-items: center; gap: 24px;"
+    >
+      <img
+        src="assets/app-icon.svg"
+        alt=""
+        width="64"
+        height="64"
+        style="display: block; filter: drop-shadow(0 12px 32px rgba(160,107,255,0.5));"
+      />
+      <h2
+        style="margin: 0; font-family: Sora, sans-serif; font-weight: 700; font-size: clamp(32px, 4.4vw, 52px); line-height: 1.1; letter-spacing: -0.025em; color: #f5f1fc; text-wrap: balance;"
+      >
+        Point your CLI at a canvas.
+      </h2>
+      <p
+        style="margin: 0; max-width: 480px; font-size: 17px; color: #b7aecb; text-wrap: pretty;"
+      >
+        Free and open source. Signed and notarized for macOS, with automatic
+        updates from GitHub Releases.
+      </p>
+      <div
+        style="display: flex; align-items: center; gap: 14px; flex-wrap: wrap; justify-content: center;"
+      >
+        <a
+          href="download"
+          class="pn-cta-primary"
+          style="font-family: Sora, sans-serif; font-weight: 600; font-size: 15.5px; color: #ffffff; text-decoration: none; padding: 15px 30px; border-radius: 999px; border: 1px solid transparent; background: linear-gradient(rgba(15,9,22,0.92), rgba(15,9,22,0.92)) padding-box, linear-gradient(100deg, rgba(244,95,168,0.9), rgba(160,107,255,0.9) 55%, rgba(110,139,255,0.9)) border-box; box-shadow: 0 0 28px rgba(160,107,255,0.35), 0 8px 32px rgba(0,0,0,0.4), inset 0 0 18px rgba(160,107,255,0.14);"
+          >Download for macOS</a
+        >
+        <a
+          href={site.releasesLatest}
+          target="_blank"
+          rel="noopener"
+          class="pn-hover-white"
+          style="font-size: 14px; color: #a89fc0; text-decoration: none; border-bottom: 1px solid rgba(255,255,255,0.2); padding-bottom: 1px;"
+          >All releases →</a
+        >
+      </div>
+      <span
+        style="font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 12px; color: #8b7fa8;"
+        >macOS 10.15+ · Apple Silicon &amp; Intel · optional Codex CLI or
+        Antigravity for AI features</span
+      >
+    </div>
+  </div>
+</section>

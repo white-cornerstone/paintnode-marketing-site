@@ -1,0 +1,25 @@
+{
+  "name": "paintnode-site",
+  "type": "module",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Marketing website for PaintNode — a free, open-source macOS image editor driven by local AI CLIs.",
+  "scripts": {
+    "dev": "astro dev",
+    "start": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "astro": "astro"
+  },
+  "dependencies": {
+    "@astrojs/react": "^4.2.0",
+    "@astrojs/sitemap": "^3.2.1",
+    "astro": "^5.2.0",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0"
+  },
+  "devDependencies": {
+    "@types/react": "^19.0.0",
+    "@types/react-dom": "^19.0.0"
+  }
+}

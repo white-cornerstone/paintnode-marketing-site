@@ -1,0 +1,111 @@
+---
+import { site } from '../data/site';
+
+interface Props {
+  variant?: 'home' | 'download';
+}
+const { variant = 'home' } = Astro.props;
+---
+
+{
+  variant === 'home' ? (
+    <footer style="margin-top: 140px; border-top: 1px solid rgba(255,255,255,0.07); padding: 48px 32px 56px;">
+      <div style="max-width: 1160px; margin: 0 auto; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 24px;">
+        <div style="display: flex; align-items: center; gap: 10px;">
+          <img
+            src="assets/app-icon.svg"
+            alt=""
+            width="22"
+            height="22"
+            style="display: block;"
+          />
+          <span style="font-size: 13.5px; color: #8b7fa8;">
+            © 2026 White Cornerstone Pty Ltd. GPL-3.0-or-later.
+          </span>
+        </div>
+        <div style="display: flex; align-items: center; gap: 24px; font-size: 13.5px;">
+          <a
+            href={site.repo}
+            target="_blank"
+            rel="noopener"
+            class="pn-hover-white"
+            style="color: #a89fc0; text-decoration: none;"
+          >
+            GitHub
+          </a>
+          <a
+            href={site.releases}
+            target="_blank"
+            rel="noopener"
+            class="pn-hover-white"
+            style="color: #a89fc0; text-decoration: none;"
+          >
+            Releases
+          </a>
+          <a
+            href={`${site.repo}/blob/main/LICENSE`}
+            target="_blank"
+            rel="noopener"
+            class="pn-hover-white"
+            style="color: #a89fc0; text-decoration: none;"
+          >
+            License
+          </a>
+          <a
+            href={`${site.repo}/blob/main/TRADEMARKS.md`}
+            target="_blank"
+            rel="noopener"
+            class="pn-hover-white"
+            style="color: #a89fc0; text-decoration: none;"
+          >
+            Trademarks
+          </a>
+          <a
+            href={`${site.repo}/blob/main/SECURITY.md`}
+            target="_blank"
+            rel="noopener"
+            class="pn-hover-white"
+            style="color: #a89fc0; text-decoration: none;"
+          >
+            Security
+          </a>
+        </div>
+      </div>
+    </footer>
+  ) : (
+    <footer style="border-top: 1px solid rgba(255,255,255,0.07); padding: 40px 32px;">
+      <div style="max-width: 1160px; margin: 0 auto; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 20px;">
+        <span style="font-size: 13.5px; color: #8b7fa8;">
+          © 2026 White Cornerstone Pty Ltd. GPL-3.0-or-later.
+        </span>
+        <div style="display: flex; align-items: center; gap: 24px; font-size: 13.5px;">
+          <a
+            href="/"
+            class="pn-hover-white"
+            style="color: #a89fc0; text-decoration: none;"
+          >
+            Home
+          </a>
+          <a
+            href={site.repo}
+            target="_blank"
+            rel="noopener"
+            class="pn-hover-white"
+            style="color: #a89fc0; text-decoration: none;"
+          >
+            GitHub
+          </a>
+          <a
+            href={`${site.repo}/blob/main/SECURITY.md`}
+            target="_blank"
+            rel="noopener"
+            class="pn-hover-white"
+            style="color: #a89fc0; text-decoration: none;"
+          >
+            Security
+          </a>
+        </div>
+      </div>
+    </footer>
+  )
+}

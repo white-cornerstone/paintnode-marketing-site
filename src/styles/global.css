@@ -1,0 +1,129 @@
+/* Base page chrome — ported from the original design's <helmet> styles. */
+html {
+  scroll-behavior: smooth;
+}
+body {
+  margin: 0;
+  background: #120c1c;
+  font-family: -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+}
+::selection {
+  background: rgba(160, 107, 255, 0.45);
+  color: #fff;
+}
+
+/*
+ * Astro wraps hydrated React components in an <astro-island> element.
+ * `display: contents` makes that wrapper transparent to layout, so islands
+ * sit in the DOM flow exactly where their markup would — keeping flex gaps
+ * and absolute-positioning containing blocks identical to the original design.
+ */
+astro-island {
+  display: contents;
+}
+
+/* Ambient background blobs / pulse — only the keyframes actually referenced. */
+@keyframes pn-drift {
+  0% { transform: translate3d(0, 0, 0) scale(1); }
+  50% { transform: translate3d(0, -28px, 0) scale(1.06); }
+  100% { transform: translate3d(0, 0, 0) scale(1); }
+}
+@keyframes pn-drift2 {
+  0% { transform: translate3d(0, 0, 0) scale(1); }
+  50% { transform: translate3d(0, 22px, 0) scale(1.08); }
+  100% { transform: translate3d(0, 0, 0) scale(1); }
+}
+@keyframes pn-pulse {
+  0% { opacity: 0.55; }
+  50% { opacity: 1; }
+  100% { opacity: 0.55; }
+}
+
+/*
+ * Hover states.
+ *
+ * In the original export these lived in non-standard `style-hover` attributes
+ * driven by a JS runtime. Here they are real CSS `:hover` rules. Base styles
+ * remain inline on each element, so these rules use `!important` to win over
+ * the inline declaration on hover; on mouse-out the inline base returns. A
+ * short transition smooths the swap (the runtime version snapped instantly).
+ */
+.pn-hover-white {
+  transition: color 0.18s ease;
+}
+.pn-hover-white:hover {
+  color: #ffffff !important;
+}
+
+.pn-badge {
+  transition: border-color 0.18s ease, color 0.18s ease;
+}
+.pn-badge:hover {
+  border-color: rgba(160, 107, 255, 0.5) !important;
+  color: #ffffff !important;
+}
+
+.pn-cta-nav {
+  transition: box-shadow 0.2s ease, color 0.2s ease;
+}
+.pn-cta-nav:hover {
+  box-shadow: 0 0 26px rgba(244, 95, 168, 0.45),
+    inset 0 0 16px rgba(160, 107, 255, 0.2) !important;
+  color: #ffffff !important;
+}
+
+.pn-cta-primary {
+  transition: box-shadow 0.2s ease, transform 0.2s ease;
+}
+.pn-cta-primary:hover {
+  box-shadow: 0 0 42px rgba(244, 95, 168, 0.5), 0 8px 32px rgba(0, 0, 0, 0.4),
+    inset 0 0 24px rgba(160, 107, 255, 0.24) !important;
+  transform: translateY(-1px) !important;
+}
+
+.pn-btn-secondary {
+  transition: border-color 0.2s ease, background 0.2s ease;
+}
+.pn-btn-secondary:hover {
+  border-color: rgba(255, 255, 255, 0.4) !important;
+  background: rgba(255, 255, 255, 0.06) !important;
+}
+
+.pn-feature-card {
+  transition: border-color 0.2s ease, background 0.2s ease;
+}
+.pn-feature-card:hover {
+  border-color: rgba(160, 107, 255, 0.4) !important;
+  background: linear-gradient(
+    180deg,
+    rgba(160, 107, 255, 0.09),
+    rgba(255, 255, 255, 0.02)
+  ) !important;
+}
+
+.pn-build-card {
+  transition: border-color 0.2s ease, background 0.2s ease, transform 0.2s ease;
+}
+.pn-build-card:hover {
+  border-color: rgba(160, 107, 255, 0.55) !important;
+  background: linear-gradient(
+    180deg,
+    rgba(160, 107, 255, 0.12),
+    rgba(255, 255, 255, 0.02)
+  ) !important;
+  transform: translateY(-2px) !important;
+}
+
+/* Respect users who prefer reduced motion. */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}

@@ -1,0 +1,98 @@
+---
+import Base from '../layouts/Base.astro';
+import Nav from '../components/Nav.astro';
+import Footer from '../components/Footer.astro';
+import DownloadCards from '../components/DownloadCards.tsx';
+import { site } from '../data/site';
+
+const title = 'Download PaintNode for macOS';
+const description =
+  'Download PaintNode for macOS — free and open source, signed and notarized. Apple Silicon and Intel builds, with automatic updates from GitHub Releases.';
+---
+
+<Base title={title} description={description} path="download">
+  <div
+    style="min-height: 100vh; color: #b7aecb; font-size: 16px; line-height: 1.6; -webkit-font-smoothing: antialiased; overflow-x: hidden; display: flex; flex-direction: column;"
+  >
+    <Nav variant="download" />
+
+    <main style="position: relative; flex: 1; padding: 150px 32px 80px;">
+      <div style="position: absolute; inset: 0; overflow: hidden; pointer-events: none;">
+        <div
+          style="position: absolute; top: -240px; left: 50%; margin-left: -420px; width: 840px; height: 600px; border-radius: 50%; background: radial-gradient(closest-side, rgba(160,107,255,0.24), rgba(160,107,255,0) 70%); animation: pn-drift 12s ease-in-out infinite;"
+        >
+        </div>
+      </div>
+
+      <div
+        style="position: relative; max-width: 860px; margin: 0 auto; display: flex; flex-direction: column; align-items: center; gap: 20px; text-align: center;"
+      >
+        <img
+          src="assets/app-icon.svg"
+          alt=""
+          width="72"
+          height="72"
+          style="display: block; filter: drop-shadow(0 12px 32px rgba(160,107,255,0.5));"
+        />
+        <h1
+          style="margin: 0; font-family: Sora, sans-serif; font-weight: 700; font-size: clamp(36px, 5vw, 56px); line-height: 1.08; letter-spacing: -0.025em; color: #f5f1fc;"
+        >
+          Download PaintNode
+        </h1>
+        <p
+          style="margin: 0; max-width: 560px; font-size: 17px; color: #b7aecb; text-wrap: pretty;"
+        >
+          Free, open source, signed and notarized for macOS. Updates arrive
+          automatically through GitHub Releases.
+        </p>
+
+        <DownloadCards client:load />
+
+        <a
+          href={site.releases}
+          target="_blank"
+          rel="noopener"
+          class="pn-hover-white"
+          style="margin-top: 6px; font-size: 14px; color: #a89fc0; text-decoration: none; border-bottom: 1px solid rgba(255,255,255,0.2); padding-bottom: 1px;"
+          >All releases &amp; release notes →</a
+        >
+      </div>
+
+      <div
+        style="position: relative; max-width: 860px; margin: 88px auto 0; display: flex; flex-direction: column; gap: 24px;"
+      >
+        <h2
+          style="margin: 0; font-family: Sora, sans-serif; font-weight: 600; font-size: 24px; letter-spacing: -0.015em; color: #f5f1fc;"
+        >
+          Install in three steps
+        </h2>
+        <div
+          style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 18px;"
+        >
+          <div style="border-radius: 14px; border: 1px solid rgba(255,255,255,0.08); background: rgba(255,255,255,0.025); padding: 22px 24px; display: flex; flex-direction: column; gap: 10px;">
+            <span style="font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 12px; color: #8ceedd;">01</span>
+            <span style="font-family: Sora, sans-serif; font-weight: 600; font-size: 15.5px; color: #f0ebf9;">Open the .dmg</span>
+            <span style="font-size: 14px; line-height: 1.6; color: #a89fc0;">Double-click the downloaded disk image and drag PaintNode into Applications.</span>
+          </div>
+          <div style="border-radius: 14px; border: 1px solid rgba(255,255,255,0.08); background: rgba(255,255,255,0.025); padding: 22px 24px; display: flex; flex-direction: column; gap: 10px;">
+            <span style="font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 12px; color: #8ceedd;">02</span>
+            <span style="font-family: Sora, sans-serif; font-weight: 600; font-size: 15.5px; color: #f0ebf9;">Launch it</span>
+            <span style="font-size: 14px; line-height: 1.6; color: #a89fc0;">Builds are signed and notarized by White Cornerstone Pty Ltd — no Gatekeeper workarounds needed.</span>
+          </div>
+          <div style="border-radius: 14px; border: 1px solid rgba(255,255,255,0.08); background: rgba(255,255,255,0.025); padding: 22px 24px; display: flex; flex-direction: column; gap: 10px;">
+            <span style="font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 12px; color: #8ceedd;">03</span>
+            <span style="font-family: Sora, sans-serif; font-weight: 600; font-size: 15.5px; color: #f0ebf9;">Connect your CLI</span>
+            <span style="font-size: 14px; line-height: 1.6; color: #a89fc0;">Point PaintNode at your existing Codex CLI or Antigravity install in provider settings. That's it.</span>
+          </div>
+        </div>
+        <span
+          style="font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 12.5px; color: #8b7fa8;"
+          >Requirements: macOS 10.15+ · optional local AI CLIs (Codex CLI,
+          Antigravity) for AI features</span
+        >
+      </div>
+    </main>
+
+    <Footer variant="download" />
+  </div>
+</Base>

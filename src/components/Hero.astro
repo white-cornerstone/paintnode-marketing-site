@@ -1,0 +1,113 @@
+---
+import { site } from '../data/site';
+import HeroVideo from './HeroVideo.tsx';
+---
+
+<header id="top" style="position: relative; padding: 148px 32px 0;">
+  <div style="position: absolute; inset: 0; overflow: hidden; pointer-events: none;">
+    <div
+      style="position: absolute; top: -220px; left: 50%; margin-left: -420px; width: 840px; height: 620px; border-radius: 50%; background: radial-gradient(closest-side, rgba(160,107,255,0.28), rgba(160,107,255,0) 70%); animation: pn-drift 11s ease-in-out infinite;"
+    >
+    </div>
+    <div
+      style="position: absolute; top: 40px; left: 50%; margin-left: -640px; width: 520px; height: 460px; border-radius: 50%; background: radial-gradient(closest-side, rgba(244,95,168,0.16), rgba(244,95,168,0) 70%); animation: pn-drift2 13s ease-in-out infinite;"
+    >
+    </div>
+    <div
+      style="position: absolute; top: 60px; left: 50%; margin-left: 220px; width: 520px; height: 480px; border-radius: 50%; background: radial-gradient(closest-side, rgba(110,139,255,0.15), rgba(110,139,255,0) 70%); animation: pn-drift 15s ease-in-out infinite;"
+    >
+    </div>
+  </div>
+
+  <div
+    style="position: relative; max-width: 900px; margin: 0 auto; text-align: center; display: flex; flex-direction: column; align-items: center; gap: 28px;"
+  >
+    <a
+      href={site.releasesLatest}
+      target="_blank"
+      rel="noopener"
+      class="pn-badge"
+      style="display: inline-flex; align-items: center; gap: 8px; padding: 7px 16px; border-radius: 999px; border: 1px solid rgba(255,255,255,0.12); background: rgba(255,255,255,0.04); font-size: 13px; color: #cfc6e4; text-decoration: none;"
+    >
+      <span
+        style="width: 7px; height: 7px; border-radius: 50%; background: #8ceedd; animation: pn-pulse 2.4s ease-in-out infinite;"
+      ></span>
+      v0.1.1 — MVP is live on GitHub Releases
+      <span style="color: #8b7fa8;">→</span>
+    </a>
+
+    <h1
+      style="margin: 0; font-family: Sora, sans-serif; font-weight: 700; font-size: clamp(44px, 6.4vw, 76px); line-height: 1.05; letter-spacing: -0.03em; color: #f5f1fc; text-wrap: balance;"
+    >
+      Use AI CLIs inside a<br />
+      <span
+        style="background: linear-gradient(100deg, #ff6eb0 0%, #a06bff 55%, #6e8bff 100%); -webkit-background-clip: text; background-clip: text; color: transparent;"
+        >real image editor.</span
+      >
+    </h1>
+
+    <p
+      style="margin: 0; max-width: 640px; font-size: 19px; line-height: 1.65; color: #b7aecb; text-wrap: pretty;"
+    >
+      PaintNode turns Codex CLI and Antigravity output into editable layers —
+      masks, selections, assets, and layered <span
+        style="color: #8ceedd; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 17px;"
+        >.ora</span
+      > documents. Your login, your files, no hosted model.
+    </p>
+
+    <div
+      style="display: flex; align-items: center; gap: 14px; flex-wrap: wrap; justify-content: center;"
+    >
+      <a
+        href="download"
+        class="pn-cta-primary"
+        style="font-family: Sora, sans-serif; font-weight: 600; font-size: 15.5px; color: #ffffff; text-decoration: none; padding: 15px 30px; border-radius: 999px; border: 1px solid transparent; background: linear-gradient(rgba(15,9,22,0.92), rgba(15,9,22,0.92)) padding-box, linear-gradient(100deg, rgba(244,95,168,0.9), rgba(160,107,255,0.9) 55%, rgba(110,139,255,0.9)) border-box; box-shadow: 0 0 28px rgba(160,107,255,0.35), 0 8px 32px rgba(0,0,0,0.4), inset 0 0 18px rgba(160,107,255,0.14); display: inline-flex; align-items: center; gap: 9px;"
+      >
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+          <path
+            d="M11.62 8.53c-.02-1.85 1.51-2.74 1.58-2.78-.86-1.26-2.2-1.43-2.68-1.45-1.14-.12-2.22.67-2.8.67-.58 0-1.47-.65-2.41-.64-1.24.02-2.39.72-3.03 1.83-1.29 2.24-.33 5.56.93 7.38.62.89 1.35 1.89 2.31 1.85.93-.04 1.28-.6 2.4-.6s1.44.6 2.42.58c1-.02 1.63-.9 2.24-1.8.7-1.03.99-2.03 1-2.08-.02-.01-1.93-.74-1.96-2.96zM9.77 3.1c.51-.62.86-1.48.76-2.35-.74.03-1.63.49-2.16 1.11-.47.55-.89 1.43-.78 2.27.83.06 1.66-.42 2.18-1.03z"
+          ></path>
+        </svg>
+        Download for macOS
+      </a>
+      <a
+        href={site.repo}
+        target="_blank"
+        rel="noopener"
+        class="pn-btn-secondary"
+        style="font-family: Sora, sans-serif; font-weight: 600; font-size: 15.5px; color: #e9e3f6; text-decoration: none; padding: 15px 30px; border-radius: 999px; border: 1px solid rgba(255,255,255,0.16); background: rgba(255,255,255,0.03);"
+        >Star on GitHub</a
+      >
+    </div>
+
+    <div
+      style="display: flex; align-items: center; gap: 10px; flex-wrap: wrap; justify-content: center; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 12px; color: #8b7fa8;"
+    >
+      <span
+        style="padding: 5px 12px; border-radius: 6px; border: 1px solid rgba(255,255,255,0.08); background: rgba(255,255,255,0.02);"
+        >no hosted model</span
+      >
+      <span
+        style="padding: 5px 12px; border-radius: 6px; border: 1px solid rgba(255,255,255,0.08); background: rgba(255,255,255,0.02);"
+        >your CLI subscription</span
+      >
+      <span
+        style="padding: 5px 12px; border-radius: 6px; border: 1px solid rgba(255,255,255,0.08); background: rgba(255,255,255,0.02);"
+        >local .ora files</span
+      >
+      <span
+        style="padding: 5px 12px; border-radius: 6px; border: 1px solid rgba(255,255,255,0.08); background: rgba(255,255,255,0.02);"
+        >GPL-3.0 open source</span
+      >
+    </div>
+  </div>
+
+  <div
+    data-reveal
+    id="pn-hero-scene"
+    style="position: relative; max-width: 1160px; margin: 72px auto 0;"
+  >
+    <HeroVideo client:visible />
+  </div>
+</header>

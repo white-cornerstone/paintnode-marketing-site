@@ -1,0 +1,103 @@
+---
+import '../styles/global.css';
+import { site } from '../data/site';
+
+interface Props {
+  /** <title> and og/twitter title. */
+  title: string;
+  /** Meta description + og/twitter description. */
+  description: string;
+  /**
+   * Canonical path relative to the site root, no leading slash.
+   * '' for the home page, 'download' for the download page.
+   */
+  path?: string;
+}
+
+const { title, description, path = '' } = Astro.props;
+
+// site.url has no trailing slash; path has no leading slash.
+const canonical = `${site.url}/${path}`;
+const ogImage = `${site.url}/${site.ogImage}`;
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+
+    <link rel="icon" type="image/svg+xml" href="assets/app-icon.svg" />
+    <link rel="icon" type="image/png" href="assets/app-icon.png" />
+    <link rel="apple-touch-icon" href="assets/app-icon.png" />
+    <meta name="theme-color" content="#120c1c" />
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="PaintNode" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={ogImage} />
+
+    <!-- Twitter -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImage} />
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <slot name="head" />
+  </head>
+  <body>
+    <slot />
+
+    <!--
+      Scroll-reveal: fade sections in as they enter the viewport. Content is
+      present in the HTML regardless — this only animates below-the-fold blocks,
+      and does nothing when JS is off or reduced-motion is requested.
+    -->
+    <script>
+      const reduce = window.matchMedia(
+        '(prefers-reduced-motion: reduce)'
+      ).matches;
+      const els = Array.from(
+        document.querySelectorAll<HTMLElement>('[data-reveal]')
+      );
+      if (!reduce && els.length && 'IntersectionObserver' in window) {
+        const io = new IntersectionObserver(
+          (entries) => {
+            for (const e of entries) {
+              if (e.isIntersecting) {
+                const t = e.target as HTMLElement;
+                t.style.opacity = '1';
+                t.style.transform = 'none';
+                io.unobserve(t);
+              }
+            }
+          },
+          { threshold: 0.1 }
+        );
+        for (const el of els) {
+          const r = el.getBoundingClientRect();
+          if (r.top < window.innerHeight * 0.92) continue;
+          el.style.opacity = '0';
+          el.style.transform = 'translateY(28px)';
+          el.style.transition =
+            'opacity 0.75s cubic-bezier(0.2,0.7,0.2,1), transform 0.75s cubic-bezier(0.2,0.7,0.2,1)';
+          io.observe(el);
+        }
+      }
+    </script>
+  </body>
+</html>
